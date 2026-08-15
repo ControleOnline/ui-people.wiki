@@ -1,5 +1,17 @@
-* [Home](Home)
-* [App-Home](https://github.com/ControleOnline/app-community/wiki)
-* [Wiki complementar](https://github.com/ControleOnline/api-community/wiki)
-* [Template de submódulo](Template-Home-Submodulo)
+### ui-people
+
+* [🏠 Home](Home)
+* [📦 Instalação](Instalacao)
+* [📐 Arquitetura](Arquitetura)
+* [📋 Contratos e Exports](Contratos)
+* [⚙️ Regras de Negócio](Regras-de-Negocio)
+* [🗂️ Store](Store)
+
+---
+
+### Links externos
+
+* [App Community Wiki](https://github.com/ControleOnline/app-community/wiki)
+* [API Community Wiki](https://github.com/ControleOnline/api-community/wiki)
 * [Documentação para clientes](https://ajuda.controleonline.com/)
+* [Site institucional](https://www.controleonline.com/)

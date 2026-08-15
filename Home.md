@@ -12,39 +12,67 @@
     <img src="https://img.shields.io/badge/Doa%C3%A7%C3%A3o-GitHub%20Sponsors-FF5E3A?style=for-the-badge" alt="Doação" />
   </a>
   <a href="https://github.com/ControleOnline/app-community/wiki">
-    <img src="https://img.shields.io/badge/App-Home-ui%20people-5C4D7D?style=for-the-badge" alt="App-Home" />
+    <img src="https://img.shields.io/badge/App-Home-ui--people-5C4D7D?style=for-the-badge" alt="App-Home" />
   </a>
   <a href="https://github.com/ControleOnline/api-community/wiki">
-    <img src="https://img.shields.io/badge/API-Home-ui%20people-2F855A?style=for-the-badge" alt="API-Home" />
-  </a>
-  <a href="https://ajuda.controleonline.com/">
-    <img src="https://img.shields.io/badge/Documenta%C3%A7%C3%A3o%20para%20clientes-ajuda.controleonline.com-2F855A?style=for-the-badge" alt="Documentação para clientes" />
+    <img src="https://img.shields.io/badge/API-Home-ui--people-2F855A?style=for-the-badge" alt="API-Home" />
   </a>
 </p>
 
 ## Objetivo
 
-Home base da wiki tecnica do submodulo `ui-people`.
+`@controleonline/ui-people` é o módulo React/React Native responsável por todo o ciclo de vida de **pessoas** (pessoas físicas e jurídicas) no ecossistema ControleOnline.
 
-## Acesso rapido
+Cobre busca, exibição, criação, edição de perfil, endereços, documentos, telefones, e-mails e os vínculos de contexto (cliente, fornecedor, colaborador, franquia, etc.).
+
+---
+
+## Índice da wiki técnica
+
+| Categoria | Página |
+|---|---|
+| 📦 Instalação e configuração | [Instalacao](Instalacao) |
+| 📐 Arquitetura e módulos | [Arquitetura](Arquitetura) |
+| 📋 Contratos e exports | [Contratos](Contratos) |
+| ⚙️ Regras de negócio | [Regras-de-Negocio](Regras-de-Negocio) |
+| 🗂️ Store (estado) | [Store](Store) |
+
+---
+
+## Acesso rápido
 
 | Destino | Link |
-| --- | --- |
-| Repositorio | https://github.com/ControleOnline/ui-people |
-| Wiki principal | https://github.com/ControleOnline/app-community/wiki |
-| Wiki complementar | https://github.com/ControleOnline/api-community/wiki |
+|---|---|
+| Repositório | https://github.com/ControleOnline/ui-people |
+| npm package | `@controleonline/ui-people` |
+| Wiki principal (app) | https://github.com/ControleOnline/app-community/wiki |
+| Wiki complementar (API) | https://github.com/ControleOnline/api-community/wiki |
 | Documentação para clientes | https://ajuda.controleonline.com/ |
-| read.me | https://read.me/ |
-| Linkra | https://linkra.co/ |
 
-## Padrão
+---
 
-1. logo institucional
-2. botao de doacao e site
-3. resumo do proposito do submodulo
-4. links para a wiki principal e para a wiki complementar
-5. contratos, integracoes e troubleshooting do proprio modulo
+## Resumo funcional
 
-## Contexto
+O módulo `ui-people` fornece:
 
-Esta pagina deve ser a porta de entrada do modulo. Quando o modulo precisar de detalhe funcional, a documentacao continua nesta wiki e nao no AGENTS.md.
+1. **Página `People`** — listagem paginada de pessoas com filtros de contexto (cliente, fornecedor, funcionário, etc.), busca, avatar, e abertura de modal de criação.
+2. **Página `Profile`** — visualização e edição do perfil do usuário logado (nome, alias, foto, telefone, endereço, documentos).
+3. **Página `PeopleDomainsPage`** — gerenciamento de domínios de acesso vinculados à pessoa/empresa.
+4. **Página `PeopleDomainDetailPage`** — detalhe de um domínio específico.
+5. **Página `MyCompaniesPage`** — visão de empresas às quais o usuário tem vínculo (owner, director, manager, etc.).
+6. **Componente `PeopleAvatar`** — avatar universal para pessoas físicas e jurídicas.
+7. **Componente `AddCompanyModal`** — modal de criação/vinculação de empresa/pessoa.
+8. **Componente `PeopleAddressesPanel`** — painel de endereços de uma pessoa.
+
+---
+
+## Visões de produto (APP_TYPE)
+
+| APP_TYPE | Papel do módulo |
+|---|---|
+| `MANAGER` | Gerencia clientes, fornecedores, funcionários e franqueados |
+| `CRM` | Gerencia prospects e clientes com contexto de funil |
+| `POS` | Lookup de cliente/fornecedor na emissão de pedido |
+| `DELIVERY` | Gerencia entregadores (courier) e clientes |
+| `SERVICE` | Gerencia clientes do serviço |
+| `ADMIN` | Gestão completa de todas as pessoas da plataforma |
