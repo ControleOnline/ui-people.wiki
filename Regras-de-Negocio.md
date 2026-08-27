@@ -144,3 +144,22 @@ O sub-store `documentsTypes` carrega dinamicamente os tipos disponíveis na API.
 ## 11. Abertura automática do modal de criação
 
 Se `initialShowAddModal === true` e o modal ainda não foi aberto nessa montagem, `People` abre automaticamente o `AddCompanyModal` na primeira renderização. O controle é feito via `useRef` para evitar aberturas repetidas em re-renders.
+
+---
+
+## Capitalização de nomes (`name` / `alias`)
+
+Campos nominais digitados pelo usuário (**nome**, **alias**/fantasia) **preservam** a capitalização informada.
+
+- `normalizeIdentityValue` (helpers de My Companies / formulários) apenas faz trim e colapso de espaços — **não** aplica `toUpperCase` / `formatDisplayUppercase`.
+- Cards de lista (People / My Companies) exibem o valor gravado sem forçar CAIXA ALTA.
+- Utilitários `uppercaseText` / `formatDisplayUppercase` em `ui-common` ficam reservados a códigos legítimos (ex.: UF), não a identidade de pessoa.
+
+Página canônica (UI + API):  
+https://github.com/ControleOnline/ui-customers/wiki/People-Name-Case-Preservation
+
+Backend: `People::getName()` / `getAlias()` em `api-platform-people` devolvem o valor armazenado sem upper na leitura  
+https://github.com/ControleOnline/api-platform-people/wiki/People-Name-Case-Preservation
+
+Trilhas: [app-community#626](https://github.com/ControleOnline/app-community/issues/626), [#376](https://github.com/ControleOnline/app-community/issues/376).
+
