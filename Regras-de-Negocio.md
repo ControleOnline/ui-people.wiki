@@ -156,10 +156,10 @@ Campos nominais digitados pelo usuário (**nome**, **alias**/fantasia) **preserv
 - Utilitários `uppercaseText` / `formatDisplayUppercase` em `ui-common` ficam reservados a códigos legítimos (ex.: UF), não a identidade de pessoa.
 
 Página canônica (UI + API):  
-https://github.com/ControleOnline/ui-customers/wiki/People-Name-Case-Preservation
+https://github.com/ControleOnline/ui-customers/wiki/Client-Details-People-Name-Case
 
 Backend: `People::getName()` / `getAlias()` em `api-platform-people` devolvem o valor armazenado sem upper na leitura  
-https://github.com/ControleOnline/api-platform-people/wiki/People-Name-Case-Preservation
+https://github.com/ControleOnline/api-platform-people/wiki/People-Name-Alias-Case
 
 Trilhas: [app-community#626](https://github.com/ControleOnline/app-community/issues/626), [#376](https://github.com/ControleOnline/app-community/issues/376).
 
