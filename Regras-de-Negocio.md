@@ -163,3 +163,14 @@ https://github.com/ControleOnline/api-platform-people/wiki/People-Name-Alias-Cas
 
 Trilhas: [app-community#626](https://github.com/ControleOnline/app-community/issues/626), [#376](https://github.com/ControleOnline/app-community/issues/376).
 
+---
+
+## 7. Lista de colaboradores (`employees-index`) e filtros de `linkType`
+
+A rota MANAGER `/employees-index` reutiliza `People` com contexto `employee` + `owner` + `courier`.
+
+- O valor do filtro de coluna `link.linkType` pode chegar como string, `{ value }` ou array; a normalização para escalar é obrigatória antes de `setSelectedLinkType` (ver [People-List-LinkType-Filters-Employees-Index](People-List-LinkType-Filters-Employees-Index)).
+- Escopo de company: sempre `link.company` = IRI da `currentCompany`.
+- Navegação de detalhe em contexto empresa usa `companyId` (não `clientId`).
+
+Detalhes e diagrama: [People-List-LinkType-Filters-Employees-Index](People-List-LinkType-Filters-Employees-Index).
