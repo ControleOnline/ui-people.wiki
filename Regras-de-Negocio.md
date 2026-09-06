@@ -4,6 +4,16 @@
 
 ---
 
+---
+
+## Cadastro completo (PF/PJ, contatos, usuários e vendedores)
+
+Regras obrigatórias de cadastro (PJ sem usuário próprio; contatos só na PJ; usuário na PF; fluxo `salesman` / `sellers-client`) e diagrama de fluxo:
+
+→ **[Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores](Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores)**
+
+Espelho API: https://github.com/ControleOnline/api-platform-people/wiki/Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores
+
 ## 1. Tipos de pessoa
 
 | Código | Nome | Descrição |

@@ -38,6 +38,7 @@ Cobre busca, exibição, criação, edição de perfil, endereços, documentos, 
 | 🔤 Capitalização de nomes | [ui-customers — People Name Case](https://github.com/ControleOnline/ui-customers/wiki/Client-Details-People-Name-Case) |
 | 🗂️ Store (estado) | [Store](Store) |
 | 👥 Lista colaboradores / filtros linkType | [People-List-LinkType-Filters-Employees-Index](People-List-LinkType-Filters-Employees-Index) |
+| 🧾 Cadastro completo (PF/PJ, contatos, usuários, vendedores) | [Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores](Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores) |
 
 ---
 

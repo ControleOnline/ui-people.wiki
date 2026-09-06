@@ -5,6 +5,7 @@
 * [📐 Arquitetura](Arquitetura)
 * [📋 Contratos e Exports](Contratos)
 * [⚙️ Regras de Negócio](Regras-de-Negocio)
+* [🧾 Cadastro PF/PJ, contatos, usuários e vendedores](Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores)
 * [🗂️ Store](Store)
 
 ---
