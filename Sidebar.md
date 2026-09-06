@@ -6,6 +6,7 @@
 * [📋 Contratos e Exports](Contratos)
 * [⚙️ Regras de Negócio](Regras-de-Negocio)
 * [🧾 Cadastro PF/PJ, contatos, usuários e vendedores](Cadastro-de-Pessoas-Contatos-Usuarios-e-Vendedores)
+* [🔄 Fluxos de cadastro](Cadastro-de-Pessoas)
 * [🗂️ Store](Store)
 
 ---

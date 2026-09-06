@@ -35,6 +35,7 @@ Cobre busca, exibição, criação, edição de perfil, endereços, documentos, 
 | 📐 Arquitetura e módulos | [Arquitetura](Arquitetura) |
 | 📋 Contratos e exports | [Contratos](Contratos) |
 | ⚙️ Regras de negócio | [Regras-de-Negocio](Regras-de-Negocio) |
+| 🔄 Fluxos de cadastro por finalidade | [Cadastro-de-Pessoas](Cadastro-de-Pessoas) |
 | 🔤 Capitalização de nomes | [ui-customers — People Name Case](https://github.com/ControleOnline/ui-customers/wiki/Client-Details-People-Name-Case) |
 | 🗂️ Store (estado) | [Store](Store) |
 | 👥 Lista colaboradores / filtros linkType | [People-List-LinkType-Filters-Employees-Index](People-List-LinkType-Filters-Employees-Index) |
