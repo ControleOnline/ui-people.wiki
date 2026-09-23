@@ -30,7 +30,7 @@ Todos os stores seguem o padrão `ui-default` com actions/getters/mutations base
   message: {},
   filters: {},
   currentCompany: {},  // empresa atualmente selecionada
-  defaultCompany: {},  // empresa padrão do usuário
+  mainCompany: {},  // empresa vinculada ao domínio
   companies: [],       // lista de empresas vinculadas ao usuário
   columns: [...]       // definição de colunas da tabela
 }
@@ -40,15 +40,22 @@ Todos os stores seguem o padrão `ui-default` com actions/getters/mutations base
 
 | Action | Descrição |
 |---|---|
-| `company` | Busca e define a lista de empresas do usuário; persiste `currentCompany` na sessão |
+| `mainCompany` | Carrega a empresa do domínio por `GET /people/company/default`, sem alterar `currentCompany` |
+| `myCompanies` | Carrega as empresas acessíveis e resolve a seleção atual |
+| `setCurrentCompany` | Seleciona a empresa acessível e persiste seu ID em `session.mycompany` |
+| `company` | Cria uma pessoa/empresa por `POST /people` |
 
 ### Custom mutations
 
 Herda mutations de `ui-default` + customizações locais em `mutations.js`.
 
+`SET_MAIN_COMPANY` atualiza somente `mainCompany`; `SET_CURRENT_COMPANY` atualiza somente `currentCompany`.
+
+O segmento HTTP `/company/default` permanece por compatibilidade. Ele não define o nome do estado interno. Ao selecionar B em um domínio ligado a A, `mainCompany.id` continua A e `currentCompany.id` passa a B.
+
 ### Custom getters
 
-`currentCompany`, `defaultCompany`, `companies` — expostos via getters customizados.
+`currentCompany`, `mainCompany`, `companies` — expostos via getters customizados.
 
 ---
 

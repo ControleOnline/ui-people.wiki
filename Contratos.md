@@ -157,7 +157,7 @@ People({
   messages: [],
   filters: {},
   currentCompany: {}, // empresa atual selecionada
-  defaultCompany: {},
+  mainCompany: {},
   companies: [],      // empresas do usuário
   columns: [...]      // definição de colunas da tabela
 }
