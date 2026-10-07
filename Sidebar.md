@@ -17,4 +17,4 @@
 * [API Community Wiki](https://github.com/ControleOnline/api-community/wiki)
 * [Documentação para clientes](https://ajuda.controleonline.com/)
 * [Site institucional](https://www.controleonline.com/)
-* [People list / employees-index filtros](People-List-LinkType-Filters-Employees-Index)
+* [People list / employees-index (linkType e colaborador PF)](People-List-LinkType-Filters-Employees-Index)

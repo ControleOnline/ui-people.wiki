@@ -150,16 +150,57 @@ Não espalhar parsing de valor de filtro (`array` / `{value}`) fora de `handleLi
 - **Erro**: falha de rede/API continua no mesmo caminho da lista genérica.
 - **Paginação / busca textual**: independentes do filtro de tipo; não devem ser resetadas de forma destrutiva além do contrato já usado por `People`.
 
+## Colaborador da empresa atual (#981 / #967)
+
+Regra de negócio da listagem de colaboradores:
+
+**Colaborador** = todo `people` com `peopleType = F` atrelado, via `peopleLink`, ao `people` `peopleType = J` que é a `currentCompany`, **independente do `linkType` do vínculo**.
+
+O que este módulo faz e o que não faz:
+
+| Módulo | Faz | Não faz |
+| --- | --- | --- |
+| `ui-people` | Dono de `buildPeopleLinkRequestParams`. Desde `@controleonline/ui-people@1.0.95`, aceita `peopleType` e `anyLinkType`. Com `anyLinkType: true` omite `link.linkType` e envia `link.company` + `peopleType`. Demais telas de `People` (clientes, fornecedores, etc.) **não** ligam `anyLinkType` e continuam filtrando por `link.linkType`. | Não cria vínculo, não autoriza e não mistura empresas. |
+| `ui-customers` | Compõe a rota real `employees-index` / `EmployeesIndex` (`employees.js` → `buildEmployeesContext` → `<People />`). Correção de lista vazia da [#967](https://github.com/ControleOnline/app-community/issues/967): params sempre passam por `buildPeopleLinkRequestParams` (company + `linkType` resolvido, inclusive expansão de `all`). | Não duplica o builder de params. |
+| `ui-employee` | `EmployeesPage` pode repassar `peopleType: 'F'` e `anyLinkType: true` no contexto `employment`. Esse contexto **não** é um `linkType` válido; sem `anyLinkType` a request `link.linkType=employment` volta vazia. A rota de produto usada em produção é a de `ui-customers`; o pacote npm não publica `ui-employee`. | Não é a fonte da rota `/employees-index`. |
+| `api-platform-people` | Já expõe leitura com `peopleType` e `link.company` (e `link.linkType` quando enviado). Sem delta de backend nesta trilha. | Não redefine o significado de colaborador no frontend. |
+
+Contrato quando o contexto pede a regra de colaborador:
+
+| Param | Valor | Efeito |
+| --- | --- | --- |
+| `link.company` | `/people/{currentCompany.id}` | Escopo da empresa ativa. Troca de `currentCompany` reconsulta. |
+| `peopleType` | `F` | Só pessoa física. Não lista PJ. |
+| `link.linkType` | omitido se `anyLinkType` | Qualquer vínculo `peopleLink` com a empresa conta. Sem `anyLinkType`, o filtro de tipo (#760) continua valendo. |
+
+```mermaid
+flowchart TD
+  A[employees-index / hr employees] --> B{contexto pede anyLinkType?}
+  B -->|sim| C["GET people? link.company + peopleType=F"]
+  B -->|nao| D["GET people? link.company + link.linkType resolvido"]
+  C --> E[PF vinculados a currentCompany]
+  D --> F[PF/PJ do tipo de vinculo selecionado]
+  E --> G[nao mistura outra empresa nem PJ]
+  F --> G
+```
+
+A [#981](https://github.com/ControleOnline/app-community/issues/981) foi encerrada como duplicata da [#967](https://github.com/ControleOnline/app-community/issues/967): a tela de produto é `EmployeesIndex` em `ui-customers`. O contrato `anyLinkType` ficou publicado em `ui-people@1.0.95` (tag `v1.0.95`, pin da RC `1.10.45` / `v1.10.45`) e permanece disponível para quem montar o contexto de colaborador sem restringir `linkType`.
+
 ## Fora de escopo (documentado por contraste)
 
 - Alterar regras de autorização de `people_link`.
 - Criar ou remover vínculos (aba Colaboradores no Client Details — ver [Client-Details-EmployeesTab-Refresh](https://github.com/ControleOnline/ui-customers/wiki/Client-Details-EmployeesTab-Refresh)).
-- Inventar parâmetros de API além de `link.company` / `link.linkType`.
+- Aplicar `anyLinkType` nas listas de cliente, fornecedor ou outros contextos que dependem de `link.linkType`.
 
 ## Referências
 
-- Issue: https://github.com/ControleOnline/app-community/issues/760
-- Commits de entrega (master): `ui-people@13294c43`, pin `app-community@f35c5c2` (e intermediários `d4d5d776` / `e729fa44`)
+- Issue filtros / owners: https://github.com/ControleOnline/app-community/issues/760
+- Issue lista vazia (rota real): https://github.com/ControleOnline/app-community/issues/967
+- Issue regra PF + qualquer linkType: https://github.com/ControleOnline/app-community/issues/981
+- Pacote: `@controleonline/ui-people@1.0.95` (`buildPeopleLinkRequestParams`)
 - Home deste módulo: [Home](Home)
+- Home `ui-employee`: https://github.com/ControleOnline/ui-employee/wiki
+- Home `ui-customers`: https://github.com/ControleOnline/ui-customers/wiki
+- Home `api-platform-people`: https://github.com/ControleOnline/api-platform-people/wiki
 - Regras de vínculo: [Regras-de-Negocio](Regras-de-Negocio)
 - App-Home: https://github.com/ControleOnline/app-community/wiki
