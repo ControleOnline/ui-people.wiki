@@ -19,6 +19,10 @@
   </a>
 </p>
 
+## 💬 Comunidade de developers
+
+Entre no grupo **Controle Online - Developers** no WhatsApp (comunidade Controle Online) para tirar dúvidas, trocar ideias e contribuir: **[entrar no grupo](https://chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq)**
+
 ## Objetivo
 
 `@controleonline/ui-people` é o módulo React/React Native responsável por todo o ciclo de vida de **pessoas** (pessoas físicas e jurídicas) no ecossistema ControleOnline.
